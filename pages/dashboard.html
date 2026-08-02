@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySync AI Dashboard</title>
+
+    <link rel="stylesheet" href="../dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2>📘 StudySync AI</h2>
+
+        <ul>
+
+            <li>🏠 Dashboard</li>
+
+            <li>✅ Tasks</li>
+
+            <li>📚 Notes</li>
+
+            <li>📅 Calendar</li>
+
+            <li>⏱ Pomodoro</li>
+
+            <li>📈 Progress</li>
+
+            <li>⚙ Settings</li>
+
+        </ul>
+
+        <button class="logout-btn" onclick="logout()">
+            Logout
+        </button>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <div class="welcome-card">
+
+            <h1 id="welcome"></h1>
+
+            <p>
+                Welcome back! Let's make today productive.
+            </p>
+
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>📅 Today's Tasks</h3>
+                <p>0 Tasks</p>
+            </div>
+
+            <div class="card">
+                <h3>⏱ Pomodoro</h3>
+                <p>25 Minutes</p>
+            </div>
+
+            <div class="card">
+                <h3>📈 Progress</h3>
+                <p>0%</p>
+            </div>
+
+            <div class="card">
+                <h3>🔥 Daily Streak</h3>
+                <p>0 Days</p>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../dashboard.js"></script>
+
+</body>
+</html>
