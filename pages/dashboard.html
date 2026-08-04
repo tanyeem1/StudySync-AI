@@ -1,88 +1,483 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StudySync AI Dashboard</title>
 
-    <link rel="stylesheet" href="../dashboard.css">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>StudySync AI Dashboard</title>
+
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+rel="stylesheet">
+
 </head>
 
 <body>
 
 <div class="dashboard">
 
-    <!-- Sidebar -->
-    <aside class="sidebar">
+<div id="overlay" class="overlay"></div>
 
-        <h2>📘 StudySync AI</h2>
+<!-- ================= SIDEBAR ================= -->
 
-        <ul>
+<aside class="sidebar">
 
-            <li>🏠 Dashboard</li>
+<div class="logo">
 
-            <li>✅ Tasks</li>
+<i class="fa-solid fa-graduation-cap"></i>
 
-            <li>📚 Notes</li>
+<h2>StudySync AI</h2>
 
-            <li>📅 Calendar</li>
+</div>
+<ul>
+<li class="active">
+    <a href="dashboard.html">
+        <i class="fa-solid fa-house"></i>
+        Dashboard
+    </a>
+</li>
 
-            <li>⏱ Pomodoro</li>
+<li>
+    <a href="tasks.html">
+        <i class="fa-solid fa-list-check"></i>
+        Tasks
+    </a>
+</li>
 
-            <li>📈 Progress</li>
+<li>
+    <a href="notes.html">
+        <i class="fa-solid fa-book"></i>
+        Notes
+    </a>
+</li>
 
-            <li>⚙ Settings</li>
+<li>
+    <a href="calendar.html">
+        <i class="fa-solid fa-calendar-days"></i>
+        Calendar
+    </a>
+</li>
 
-        </ul>
+<li>
+    <a href="pomodoro.html">
+        <i class="fa-solid fa-stopwatch"></i>
+        Pomodoro
+    </a>
+</li>
 
-        <button class="logout-btn" onclick="logout()">
-            Logout
-        </button>
+<li>
+    <a href="analytics.html">
+        <i class="fa-solid fa-chart-line"></i>
+        Analytics
+    </a>
+</li>
 
-    </aside>
+<li>
+    <a href="assistant.html">
+        <i class="fa-solid fa-robot"></i>
+        AI Assistant
+    </a>
+</li>
 
-    <!-- Main Content -->
-    <main class="main-content">
+<li>
+    <a href="settings.html">
+        <i class="fa-solid fa-gear"></i>
+        Settings
+    </a>
+</li>
+</ul>
+<button class="logout-btn">
 
-        <div class="welcome-card">
+<i class="fa-solid fa-right-from-bracket"></i>
 
-            <h1 id="welcome"></h1>
+Logout
+
+</button>
+
+</aside>
+
+<!-- ================= MAIN ================= -->
+
+<main class="main">
+
+<button id="menuToggle" class="menu-toggle">
+
+<i class="fa-solid fa-bars"></i>
+
+</button>
+<!-- TOPBAR -->
+
+<div class="topbar">
+
+    <div class="top-left">
+
+        <h2 class="mobile-logo">
+
+            <i class="fa-solid fa-graduation-cap"></i>
+
+            StudySync AI
+
+        </h2>
+
+        <div>
+
+            <h1 id="welcome">
+
+                Welcome Back 👋
+
+            </h1>
 
             <p>
-                Welcome back! Let's make today productive.
+
+                Stay focused and achieve today's goals.
+
             </p>
 
         </div>
 
-        <div class="cards">
+    </div>
 
-            <div class="card">
-                <h3>📅 Today's Tasks</h3>
-                <p>0 Tasks</p>
+    <div class="top-actions">
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                placeholder="Search..."
+            >
+
+        </div>
+
+        <button class="notify">
+
+            <i class="fa-solid fa-bell"></i>
+
+        </button>
+
+        <div class="profile">
+
+            MT
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= CARDS ================= -->
+
+<div class="cards">
+
+<div class="card blue">
+
+<div class="card-text">
+
+<p>Total Tasks</p>
+
+<h2 id="totalTasks">0</h2>
+
+</div>
+
+<div class="card-icon">
+
+<i class="fa-solid fa-list-check"></i>
+
+</div>
+
+</div>
+
+<div class="card green">
+
+<div class="card-text">
+
+<p>Completed</p>
+
+<h2 id="completedTasks">0</h2>
+
+</div>
+
+<div class="card-icon">
+
+<i class="fa-solid fa-circle-check"></i>
+
+</div>
+
+</div>
+
+<div class="card orange">
+
+<div class="card-text">
+
+<p>Progress</p>
+
+<h2 id="progress">0%</h2>
+
+</div>
+
+<div class="card-icon">
+
+<i class="fa-solid fa-chart-line"></i>
+
+</div>
+
+</div>
+
+<div class="card red">
+
+<div class="card-text">
+
+<p>Streak</p>
+
+<h2 id="streak">0 🔥</h2>
+
+</div>
+
+<div class="card-icon">
+
+<i class="fa-solid fa-fire"></i>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ================= CONTENT GRID ================= -->
+
+<div class="content-grid">
+
+<div class="left-panel">
+
+<div class="panel">
+
+<div class="panel-header">
+
+<h2>
+
+Today's Tasks
+
+</h2>
+
+<button>
+
+View All
+
+</button>
+
+</div>
+
+<div class="task-input-area">
+
+<input
+type="text"
+id="taskInput"
+placeholder="Enter a new task..."
+>
+
+<select id="priority">
+
+<option value="High">🔴 High</option>
+
+<option value="Medium">🟡 Medium</option>
+
+<option value="Low">🟢 Low</option>
+
+</select>
+
+<input
+type="date"
+id="dueDate"
+>
+
+<button id="addTask">
+
+Add Task
+
+</button>
+
+</div>
+
+<div class="task-toolbar">
+
+    <input
+        type="text"
+        id="searchTask"
+        placeholder="🔍 Search task..."
+    >
+
+    <select id="filterTask">
+
+        <option value="all">All Tasks</option>
+
+        <option value="pending">Pending</option>
+
+        <option value="completed">Completed</option>
+
+    </select>
+
+</div>
+
+<div class="progress-container">
+
+    <div id="progressBar"></div>
+
+</div>
+
+<div id="taskList"></div>
+</div>
+        <!-- Calendar Panel -->
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <h2>Upcoming Schedule</h2>
+
+                <button>View Calendar</button>
+
             </div>
 
-            <div class="card">
-                <h3>⏱ Pomodoro</h3>
-                <p>25 Minutes</p>
+            <div class="schedule-item">
+
+                <h4>📚 DBMS Assignment</h4>
+
+                <span>Tomorrow • 10:00 AM</span>
+
             </div>
 
-            <div class="card">
-                <h3>📈 Progress</h3>
-                <p>0%</p>
+            <div class="schedule-item">
+
+                <h4>💻 Java Revision</h4>
+
+                <span>Today • 7:00 PM</span>
+
             </div>
 
-            <div class="card">
-                <h3>🔥 Daily Streak</h3>
-                <p>0 Days</p>
+            <div class="schedule-item">
+
+                <h4>📝 OS Quiz</h4>
+
+                <span>Friday • 9:00 AM</span>
+
             </div>
 
         </div>
 
-    </main>
+    </div>
+
+    <!-- Right Panel -->
+
+    <div class="right-panel">
+
+        <!-- Profile Card -->
+
+        <div class="panel profile-card">
+
+            <div class="avatar">
+
+                MT
+
+            </div>
+
+            <h2 id="userName">
+
+                Muhammad Tanyeem
+
+            </h2>
+
+            <p>
+
+                Computer Science Student
+
+            </p>
+
+        </div>
+
+        <!-- Pomodoro -->
+
+        <div class="panel">
+
+            <h2>Pomodoro Timer</h2>
+
+            <div class="timer">
+
+                25:00
+
+            </div>
+
+            <button class="start-btn">
+
+                Start Focus
+
+            </button>
+
+        </div>
+
+        <!-- AI Assistant -->
+
+        <div class="panel">
+
+            <h2>
+
+                🤖 AI Assistant
+
+            </h2>
+
+            <p>
+
+                Coming Soon...
+
+            </p>
+
+            <p>
+
+                ✔ AI Study Planner
+
+            </p>
+
+            <p>
+
+                ✔ AI Quiz Generator
+
+            </p>
+
+            <p>
+
+                ✔ AI Notes Summarizer
+
+            </p>
+
+        </div>
+
+    </div>
 
 </div>
 
-<script src="../dashboard.js"></script>
+</main>
 
+</div>
+
+<script src="../assets/js/auth.js"></script>
+
+<script src="../assets/js/dashboard.js"></script>
+<script src="../assets/js/tasks.js"></script>
+<script src="../assets/js/pomodoro.js"></script>
 </body>
+
 </html>

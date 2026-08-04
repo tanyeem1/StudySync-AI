@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>StudySync AI - Tasks</title>
+
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<div id="overlay" class="overlay"></div>
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+<div class="logo">
+
+<i class="fa-solid fa-graduation-cap"></i>
+
+<h2>StudySync AI</h2>
+
+</div>
+<ul>
+<li>
+    <a href="dashboard.html">Dashboard</a>
+</li>
+
+<li>
+    <a href="tasks.html">Tasks</a>
+</li>
+
+<li>
+    <a href="notes.html">Notes</a>
+<li>
+    <a href="calendar.html">Calendar</a>
+</li>
+
+<li class="active">
+    <a href="pomodoro.html">Pomodoro</a>
+</li>
+
+<li>
+    <a href="analytics.html">
+        <i class="fa-solid fa-chart-line"></i>
+        Analytics
+    </a>
+</li>
+
+<li>
+    <a href="assistant.html">
+        <i class="fa-solid fa-robot"></i>
+        AI Assistant
+    </a>
+</li>
+
+<li>
+    <a href="settings.html">
+        <i class="fa-solid fa-gear"></i>
+        Settings
+    </a>
+</li>
+</ul>
+<button class="logout-btn">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</button>
+
+</aside>
+
+<!-- ================= MAIN ================= -->
+
+<main class="main">
+
+<button id="menuToggle" class="menu-toggle">
+    <i class="fa-solid fa-bars"></i>
+</button>
+
+<div class="topbar">
+
+    <div class="top-left">
+
+        <h2 class="mobile-logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            StudySync AI
+        </h2>
+
+        <div>
+            <h1>Pomodoro Timer</h1>
+            <p>Stay focused using the Pomodoro Technique.</p>
+        </div>
+
+    </div>
+
+    <div class="top-actions">
+
+        <div class="profile">
+            MT
+        </div>
+
+    </div>
+
+</div>
+
+<div class="panel" style="text-align:center; max-width:600px; margin:auto;">
+
+    <h2>Focus Timer</h2>
+
+    <div class="timer" style="font-size:70px; margin:30px 0;">
+        25:00
+    </div>
+
+    <button class="start-btn">
+        Start Focus
+    </button>
+
+</div>
+
+</main>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/dashboard.js"></script>
+<script src="../assets/js/pomodoro.js"></script>
+</body>
+
+</html>
